@@ -147,81 +147,347 @@ dl.sg{display:grid;grid-template-columns:1fr 1fr;gap:3rem 2rem;margin-top:4rem}@
 .notebook .auth-side p{margin:14px 0 0;color:rgba(255,255,255,.75);max-width:28ch;font-size:15px}
 .auth-points{display:none;gap:10px}
 @media(min-width:760px){.auth-points{display:grid}}
-.auth-points div{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);border-radius:16px;padding:10px 14px;bacet:0;padding:1.25rem;display:flex;flex-direction:column;justify-content:space-between;transition:opacity .3s}.ci.out{opacity:0}
-.ci .num{font-size:4.5rem;font-weight:500;line-height:1;letter-spacing:-.03em}.ci .cp{border-radius:.75rem;background:rgba(15,47,99,.4);padding:.75rem 1rem;backdrop-filter:blur(8px)}.cp h4{font-size:.875rem;font-weight:500}.cp p{font-size:.65rem;opacity:.85;line-height:1.5;margin-top:.25rem}
-.ctl{position:relative;z-index:20;margin-top:3rem;display:flex;justify-content:space-between;align-items:center}@media(min-width:640px){.ctl{margin-top:6rem}}
-.ab{width:3rem;height:3rem;border-radius:50%;border:1px solid var(--hair);display:grid;place-items:center;transition:.25s}.ab:hover{border-color:var(--ink)}.ab.solid{background:var(--ink);border-color:var(--ink);color:#fff}.ab.solid:hover{background:var(--brand-deep)}
-.ab svg{width:1.25rem;height:1.25rem;transition:transform .3s var(--ease)}.ab:hover svg{transform:scale(1.15)}.ab.rev svg{transform:scaleX(-1)}.ab.rev:hover svg{transform:scaleX(-1.15) scaleY(1.15)}
-.prog{background:var(--surface)}
-.rows{margin-top:3.5rem}.rows li{border-top:1px solid var(--hair)}.rows li:last-child{border-bottom:1px solid var(--hair)}
-.rows a{display:flex;align-items:center;gap:1.5rem;padding:1.75rem 0}.rows .n{width:2.5rem;font-size:.875rem;font-weight:500;color:var(--soft)}.rows .t{flex:1}
-.rows h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em}@media(min-width:640px){.rows h3{font-size:1.875rem}}.rows p{font-size:.875rem;color:var(--soft);margin-top:.25rem}
-.rows .ar{width:2.75rem;height:2.75rem;border:1px solid var(--hair);border-radius:50%;display:grid;place-items:center}.rows .ar svg{width:1.25rem;height:1.25rem;opacity:.55;transition:transform .4s var(--ease),opacity .3s}
-@media(hover:hover) and (min-width:769px){.rows a:hover .ar svg{transform:translateX(8px);opacity:1}}
-.tour{background:#fff;border-radius:var(--rl);margin-top:-2.5rem;padding-bottom:5rem}
-.tg{display:grid;gap:2.5rem;align-items:end}@media(min-width:768px){.tg{grid-template-columns:1fr 1fr}}
-.ico{width:4rem;height:4rem;border-radius:var(--r);background:var(--brand);color:#fff;display:grid;place-items:center}.ico .mark{width:1.75rem;height:1.75rem}
-.tour .bp{font-size:.875rem;color:var(--soft);max-width:20rem;margin-top:1.5rem}
-.cards{display:flex;align-items:flex-end;gap:1.25rem}.cards>li{flex:1}.cards>li:nth-child(2){margin-bottom:2rem}
-.pv{position:relative;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;background:var(--surface);padding:1rem;transition:transform .5s var(--ease)}.pv:hover{transform:scale(1.03)}
-.pv h5{font-size:.7rem;font-weight:500;text-transform:uppercase;letter-spacing:.12em;color:var(--soft);margin-bottom:.75rem}
-.cap{position:absolute;left:.75rem;right:.75rem;bottom:.75rem;border-radius:.75rem;color:#fff;padding:.75rem 1rem;backdrop-filter:blur(8px)}.cap b{display:block;font-size:.875rem;font-weight:500}.cap span{font-size:.65rem;opacity:.85}
-.mini{display:flex;align-items:flex-end;gap:.4rem;height:5rem}.mini i{flex:1;background:var(--brand);border-radius:.25rem .25rem 0 0}
-.rk{display:grid;gap:.6rem;margin-top:.9rem}.rk div{display:flex;align-items:center;gap:.5rem;font-size:.7rem;color:var(--soft)}.rk em{flex:1;height:.5rem;border-radius:99px;background:#fff;overflow:hidden}.rk em i{display:block;height:100%;background:var(--mint)}.rk .lo i{background:#ff8fa3}
-.stats{background:var(--brand-deep);color:#fff;border-radius:var(--rl);margin-top:.75rem;padding:5rem 1.5rem}@media(min-width:640px){.stats{padding:5rem 2.5rem}}
-dl.sg{display:grid;grid-template-columns:1fr 1fr;gap:3rem 2rem;margin-top:4rem}@media(min-width:1024px){dl.sg{grid-template-columns:repeat(4,1fr)}}
-.sg>div{border-top:1px solid rgba(255,255,255,.2);padding-top:1.25rem}.sg dd{margin:0}.sg .v{font-size:3.75rem;font-weight:500;letter-spacing:-.02em;line-height:1}@media(min-width:640px){.sg .v{font-size:4.5rem}}.sg .lb{font-size:.875rem;color:rgba(255,255,255,.65);margin-top:.75rem}
-.why{padding:5rem 1.5rem}@media(min-width:640px){.why{padding:6rem 2.5rem}}
-.wg{display:grid;gap:1.25rem;margin-top:3.5rem}@media(min-width:768px){.wg{grid-template-columns:repeat(3,1fr)}}
-.wc{display:flex;flex-direction:column;justify-content:space-between;height:100%;border-radius:var(--r);background:var(--surface);padding:1.75rem;transition:transform .4s var(--ease)}.wc:hover{transform:translateY(-.5rem)}
-.wc .q{font-size:2.25rem;color:var(--brand);line-height:1;font-weight:500}.wc p{font-size:1.125rem;line-height:1.6;margin-top:1rem}.wc footer{border-top:1px solid var(--hair);padding-top:1rem;margin-top:1.5rem;font-size:.875rem;color:var(--soft)}.wc footer b{display:block;font-weight:500;color:var(--ink)}
-.play{background:var(--surface);border-radius:var(--rl);margin-top:.75rem;padding:5rem 1.5rem}@media(min-width:640px){.play{padding:5rem 2.5rem 6rem}}
-.ph{text-align:center;margin-bottom:3rem}
-/* app panel: the login + the game. Same system as the rest of the page (Onest, navy, pill buttons, hairlines). px units on purpose so form text stays readable at every width. */
-.nbwrap{max-width:860px;margin:0 auto;font-size:16px;line-height:1.5}
-#play{padding-bottom:40px}
-.notebook{position:relative;min-height:360px;background:#fff;border:1px solid var(--hair);border-radius:var(--rl);box-shadow:0 30px 60px -36px rgba(15,47,99,.35);padding:32px;color:var(--ink)}
-.notebook.is-auth{padding:0;overflow:hidden}
-.notebook [hidden]{display:none!important}
-.notebook h2{margin:0 0 10px;font-size:28px;font-weight:500;line-height:1.15;letter-spacing:-.02em}
-.notebook p{margin:0 0 14px;color:var(--soft)}
-.notebook small{color:var(--soft);font-size:13px}
-.notebook a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
-.notebook input,.notebook select{font:inherit;font-size:16px;width:100%;padding:14px 20px;margin:6px 0;border:1px solid var(--hair);border-radius:var(--pill);background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
-.notebook input:focus,.notebook select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(37,99,201,.14)}
-.notebook ::placeholder{color:#9aa0ab}
-.nbwrap button{font:inherit;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:var(--ink);border:1px solid var(--ink);border-radius:var(--pill);padding:13px 24px;margin:4px 6px 4px 0;cursor:pointer;transition:background .25s,border-color .25s,color .25s,transform .15s}
-.nbwrap button:hover{background:var(--brand-deep);border-color:var(--brand-deep)}
-.nbwrap button:active{transform:scale(.97)}
-.nbwrap button:disabled{opacity:.55;cursor:default;transform:none}
-.nbwrap .alt{background:var(--brand);border-color:var(--brand)}
-.nbwrap .alt:hover{background:var(--brand-deep);border-color:var(--brand-deep)}
-.nbwrap .sun{background:#fff;color:var(--ink);border-color:var(--hair)}
-.nbwrap .sun:hover{background:#fff;color:var(--ink);border-color:var(--ink)}
-.nbwrap .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:16px 20px;border-radius:20px;background:#fff;color:var(--ink);border:1px solid var(--hair);font-size:16px;font-weight:400;text-transform:none;letter-spacing:0}
-.nbwrap .opt:hover{background:var(--surface);border-color:var(--ink)}
-.nbwrap .opt.good,.nbwrap .opt.good:hover{background:var(--mint);border-color:#4fbf9f}
-.nbwrap .opt.bad,.nbwrap .opt.bad:hover{background:#ffd3da;border-color:#ff8fa3}
-.appnav{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:0 0 24px;padding-bottom:20px;border-bottom:1px solid var(--hair)}
-.appnav b{margin:0 14px 0 10px;font-weight:500}
-.nbwrap .appnav button{padding:9px 16px;font-size:12px;margin:0}
-.nbwrap .appnav .out{margin-left:auto}
-.av{width:40px;height:40px}
-.card{background:var(--surface);border-radius:24px;padding:22px 26px;margin:16px 0;font-size:17px;line-height:1.7;max-width:70ch}
-.timer{font-size:56px;font-weight:500;line-height:1;letter-spacing:-.03em;text-align:center;color:var(--brand-deep);margin:8px 0 4px}
-.bar{height:8px;background:var(--surface);border-radius:99px;overflow:hidden;margin:6px 0 16px}.bar i{display:block;height:100%;background:var(--mint)}.bar.weak i{background:#ff8fa3}
-.err{color:#c0264f;min-height:1.3em;font-size:14px;margin-top:10px}.err.info{color:var(--soft)}
-.notebook table{width:100%;border-collapse:collapse}.notebook td{padding:12px 8px;border-bottom:1px solid var(--hair)}.notebook td:first-child{width:36px;color:var(--soft);font-size:14px}.notebook td:last-child{text-align:right;font-weight:500}
-/* login / sign up */
-.auth{display:grid;grid-template-columns:1fr}
-@media(min-width:760px){.auth{grid-template-columns:5fr 6fr}}
-.auth-side{position:relative;isolation:isolate;overflow:hidden;background:var(--brand-deep);color:#fff;padding:28px 28px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
-@media(min-width:760px){.auth-side{padding:36px}}
-.auth-side:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 16%,rgba(255,158,199,.3) 16%,rgba(255,158,199,.3) calc(16% + 1px),transparent calc(16% + 1px)),repeating-linear-gradient(transparent 0 36px,rgba(255,255,255,.07) 36px 37px)}
-.auth-side:after{content:"";position:absolute;z-index:-1;right:-35%;bottom:-25%;width:380px;height:380px;border-radius:50%;border:1px solid rgba(87,144,230,.4);box-shadow:inset 0 0 0 48px rgba(87,144,230,.06)}
-.auth-side .brand{font-size:14px}.auth-side .mark{width:20px;height:20px}
-.notebook .auth-side h2{margin:0;font-size:44px;font-weight:500;text-transform:uppercase;line-height:.9;letter-spacing:-.02em;color:#fff}
-.notebook .auth-side p{margin:14px 0 0;color:rgba(255,255,255,.75);max-width:28ch;font-size:15px}
-.auth-points{display:none;gap:10px}
-@media(min-width:760px){.auth-points{display:grid}}
-.auth-points div{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);border-radius:16px;padding:10px 14px;bac
+.auth-points div{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);border-radius:16px;padding:10px 14px;backdrop-filter:blur(8px)}
+.auth-points i{width:8px;height:8px;border-radius:50%;background:var(--mint);flex:none}
+.auth-form{padding:32px 28px 36px}
+@media(min-width:760px){.auth-form{padding:44px 44px 40px}}
+.notebook .auth-form .sub{margin:0 0 20px;font-size:15px}
+.seg{display:inline-flex;background:var(--surface);border-radius:var(--pill);padding:4px;margin:0 0 20px}
+.nbwrap .seg button{margin:0;padding:9px 20px;font-size:12px;background:transparent;color:var(--soft);border-color:transparent}
+.nbwrap .seg button:hover{background:transparent;color:var(--ink);border-color:transparent}
+.nbwrap .seg button.on,.nbwrap .seg button.on:hover{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(10,10,10,.14)}
+.fl{display:block;margin:14px 0 2px 4px;font-size:13px;font-weight:500;color:var(--ink)}
+.fh{margin:2px 0 0 4px;font-size:12.5px;color:var(--soft)}
+.pw{position:relative}.pw input{padding-right:88px}
+.nbwrap .pw .eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);margin:0;padding:7px 12px;font-size:11px;background:transparent;color:var(--soft);border-color:transparent}
+.nbwrap .pw .eye:hover{background:var(--surface);color:var(--ink);border-color:transparent}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 0}
+.nbwrap .pick{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;padding:10px 6px;border-radius:20px;background:#fff;color:var(--ink);border:1px solid var(--hair);font-size:13px;font-weight:400;text-transform:none;letter-spacing:0}
+.nbwrap .pick:hover{background:var(--surface);color:var(--ink);border-color:var(--ghost)}
+.nbwrap .pick.on,.nbwrap .pick.on:hover{background:#fff;border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,201,.14)}
+.shuf{width:40px;height:40px;border-radius:50%;background:var(--surface);display:grid;place-items:center;color:var(--brand-deep)}.shuf svg{width:20px;height:20px}
+.nbwrap .auth-form .go{width:100%;margin:22px 0 0;padding:16px 24px}
+
+.ft{background:var(--brand-deep);color:#fff;border-radius:var(--rl);margin-top:.75rem;padding:3.5rem 1.5rem}@media(min-width:640px){.ft{padding:4rem 2.5rem}}
+.cta{display:flex;flex-direction:column;gap:2rem;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:3.5rem}@media(min-width:640px){.cta{flex-direction:row;justify-content:space-between;align-items:flex-end}}
+.cta p.big{font-size:3.75rem;font-weight:500;line-height:.92;letter-spacing:-.02em;margin-top:1rem}
+.pill{display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--pill);padding:.875rem 1.75rem;font-size:.875rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em;transition:.25s}.pill.lt{background:#fff;color:var(--brand-deep)}.pill.lt:hover{background:var(--brand-light);color:#fff}.pill svg{width:1rem;height:1rem;transition:transform .35s var(--ease)}.pill:hover svg{transform:translateX(5px)}
+.fg{display:grid;gap:2.5rem;padding:3.5rem 0}@media(min-width:768px){.fg{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+.fg .bl{font-size:.875rem;color:rgba(255,255,255,.65);max-width:20rem;margin-top:1rem}.fg h6{font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.2em;color:rgba(255,255,255,.5);margin-bottom:1rem}.fg li{font-size:.875rem;color:rgba(255,255,255,.8);margin-top:.75rem}.fg li a:hover{color:#fff}
+.bt{border-top:1px solid rgba(255,255,255,.15);padding-top:2rem;font-size:.875rem;color:rgba(255,255,255,.6);display:flex;flex-direction:column;gap:1.25rem}@media(min-width:640px){.bt{flex-direction:row;justify-content:space-between;align-items:center}}
+/* menu */
+.menu{position:fixed;inset:0;z-index:70;pointer-events:none;display:flex;flex-direction:column;color:#fff}.menu .bg{position:absolute;inset:0;background:var(--brand-deep);opacity:0;transition:opacity .5s}.menu.open{pointer-events:auto}.menu.open .bg{opacity:1}
+.pn{position:relative;flex:1;display:flex;flex-direction:column;padding:1.5rem 2rem;opacity:0;transform:translateY(-1.5rem);transition:opacity .5s,transform .6s var(--ease)}@media(min-width:640px){.pn{padding:2.5rem}}.menu.open .pn{opacity:1;transform:none}
+.mt{display:flex;justify-content:space-between;align-items:center}.ml{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.5rem}
+.ml a{font-size:3rem;font-weight:500;letter-spacing:-.02em;opacity:0;transform:translateY(1.75rem);transition:opacity .6s var(--ease),transform .6s var(--ease),color .2s}@media(min-width:640px){.ml a{font-size:4.5rem}}.ml a:hover{color:var(--brand-light)}
+.menu.open .ml a{opacity:1;transform:none;transition-delay:calc(120ms + var(--k)*70ms),calc(120ms + var(--k)*70ms),0s}
+@media(max-width:768px){.ctl .ab:hover svg{transform:none}.rows a:hover .ar svg,.pv:hover,.wc:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){[data-in],.w>i{transition:none}.lw,.pf{animation-duration:.01s}}
+</style>
+<script type="importmap">{"imports":{"lenis":"https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm"}}</script>
+</head><body>
+<div id="loader"><div class="lw"><span data-mark></span>Margin</div><div class="lt"><i class="pf"></i></div></div>
+<div class="menu" id="menu"><div class="bg" data-close></div><div class="pn">
+ <div class="mt"><span class="brand"><span data-mark></span>Margin</span><button class="ib" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <nav class="ml"><a href="#how" data-go style="--k:0">How it works</a><a href="#steps" data-go style="--k:1">Four steps</a><a href="#why" data-go style="--k:2">Why it works</a><a href="#play" data-go style="--k:3">Play</a></nav>
+ <div><button class="pill lt" data-close data-play>Play now <span data-arw></span></button></div></div></div>
+<main>
+<section class="hero" id="top">
+ <div class="plate"><div class="plate-in"></div></div>
+ <header class="hd"><nav class="nv"><a href="#how" data-go>How it works</a><a href="#steps" data-go>Four steps</a></nav>
+  <div class="mid"><a class="brand" href="#top" data-go aria-label="Margin, home"><span data-mark></span>Margin</a></div>
+  <div class="rt"><button class="link" data-play>Play now</button>
+   <button class="ib" id="mute" aria-label="Toggle sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w1" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+   <button class="ib burger" id="burger" aria-label="Open menu"><span><i></i><i></i></span></button></div></header>
+ <div class="ttl"><h1 data-mask="Own The Topic" data-gate data-st=".14" data-dur="1.1"></h1></div>
+ <div class="hb"><p class="tag" data-mask="Read Fast,|Score Higher" data-gate data-dl=".35" data-st=".11" data-dur=".9"></p>
+  <div class="cl"><div class="sl" data-in data-gate style="--d:650"><div class="glass sc" id="sc"></div><div class="dots" id="hdots"></div></div>
+   <article class="glass mem" data-in data-gate style="--d:780"><div class="l"><b class="big">90s</b><div class="cir"><i style="background:#5790e6"></i><i style="background:#c2e029"></i><i style="background:#0b6e97"></i><i style="background:#fff"></i></div><small>To read each brief</small></div><div class="thumb"></div></article></div></div>
+</section>
+
+<section class="sec trust" id="how">
+ <div class="bd"><div class="pct" data-in style="--y:0rem"><b>90s</b><span>a brief you can finish on a bus ride</span></div>
+  <article class="bc" data-in style="--d:120"><span class="ix">#01</span><div><h3>Study smarter, not longer</h3><p>Pick a topic, read a tight summary, then prove it. The loop takes about three minutes.</p></div></article></div>
+ <h2 class="gh" id="gh"><div><span class="gw" data-manual></span><span class="gw" data-manual></span></div><div><span class="gw ink" data-manual></span><span class="gw" data-manual></span></div></h2>
+ <div class="cc"><div data-in style="--y:3.75rem"><figure><div class="ci" id="ci"></div></figure></div></div>
+ <div class="ctl"><button class="ab rev" id="tp" aria-label="Previous"><span data-arw></span></button><div class="dots dk" id="tdots"></div><button class="ab solid" id="tn" aria-label="Next"><span data-arw></span></button></div>
+</section>
+
+<section class="sec prog" id="steps"><span class="eb">The loop</span><h2 class="hh" data-mask="Four steps|every topic"></h2>
+ <ul class="rows">
+  <li data-in style="--d:0"><a href="#play" data-go><span class="n">01</span><div class="t"><h3>Pick a topic</h3><p>Anything with a Wikipedia page, from volcanoes to jazz.</p></div><span class="ar" data-arw></span></a></li>
+  <li data-in style="--d:90"><a href="#play" data-go><span class="n">02</span><div class="t"><h3>Read for 90 seconds</h3><p>A short brief written only from the article, source linked.</p></div><span class="ar" data-arw></span></a></li>
+  <li data-in style="--d:180"><a href="#play" data-go><span class="n">03</span><div class="t"><h3>Answer five questions</h3><p>Right answers earn ten points. Flag any question that looks off.</p></div><span class="ar" data-arw></span></a></li>
+  <li data-in style="--d:270"><a href="#play" data-go><span class="n">04</span><div class="t"><h3>Fix your weak spots</h3><p>See which subtopics slip and get tips on what to re-read.</p></div><span class="ar" data-arw></span></a></li></ul>
+</section>
+
+<section class="sec tour" id="tour"><div class="tg">
+ <div><div class="ico" data-in style="--y:0rem"><span data-mark></span></div><h2 class="hh" data-mask="Peek Inside|The Notebook" data-st=".12"></h2><p class="bp" data-mask="Every answer is saved to your account, so your progress page and your rank update the moment you finish a round." data-st=".028" data-dl=".25" data-dur=".7"></p></div>
+ <ul class="cards">
+  <li data-in style="--d:0"><figure class="pv"><h5>Your skills</h5><div class="mini"><i style="height:62%"></i><i style="height:88%"></i><i style="height:47%"></i><i style="height:95%"></i><i style="height:71%"></i><i style="height:80%"></i></div><div class="rk"><div>Craters<em><i style="width:90%"></i></em></div><div class="lo">Plates<em><i style="width:38%"></i></em></div></div><figcaption class="cap" style="background:rgba(15,47,99,.55)"><b>Progress page</b><span>Strong and weak topics at a glance.</span></figcaption></figure></li>
+  <li data-in style="--d:140"><figure class="pv"><h5>Leaderboard</h5><div class="rk" style="margin-top:0"><div>1<em><i style="width:92%"></i></em></div><div>2<em><i style="width:74%"></i></em></div><div>3<em><i style="width:58%"></i></em></div><div>4<em><i style="width:41%"></i></em></div><div>5<em><i style="width:26%"></i></em></div></div><figcaption class="cap" style="background:rgba(11,110,151,.6)"><b>Ranks</b><span>Usernames and avatars only.</span></figcaption></figure></li></ul></div>
+</section>
+
+<section class="stats"><span class="eb lt">By the numbers</span><h2 class="hh" data-mask="A game that|keeps score"></h2>
+ <dl class="sg"><div data-in style="--d:0"><dt hidden>Read time</dt><dd class="v">90s</dd><dd class="lb">Read time per brief</dd></div><div data-in style="--d:110"><dt hidden>Questions</dt><dd class="v">5</dd><dd class="lb">Questions per round</dd></div><div data-in style="--d:220"><dt hidden>Points</dt><dd class="v">+10</dd><dd class="lb">Points per right answer</dd></div><div data-in style="--d:330"><dt hidden>Topics</dt><dd class="v">&infin;</dd><dd class="lb">Topics on Wikipedia</dd></div></dl>
+</section>
+
+<section class="why" id="why"><span class="eb">Why it works</span><h2 class="hh" data-mask="Built on how|memory works"></h2>
+ <ul class="wg">
+  <li data-in style="--d:0"><article class="wc"><div><span class="q">01</span><p>Testing yourself on what you just read helps it stick better than reading it again.</p></div><footer><b>Active recall</b>Quiz right after the brief</footer></article></li>
+  <li data-in style="--d:120"><article class="wc"><div><span class="q">02</span><p>You see the right answer the moment you choose, so a mistake becomes a lesson on the spot.</p></div><footer><b>Instant feedback</b>Green for right, a hint for wrong</footer></article></li>
+  <li data-in style="--d:240"><article class="wc"><div><span class="q">03</span><p>Answers are grouped by subtopic, so you re-read the shaky parts first instead of everything.</p></div><footer><b>Focused practice</b>Weak-spot report</footer></article></li></ul>
+</section>
+
+<section class="play" id="play"><div class="ph"><span class="eb">Ready when you are</span><h2 class="hh" data-mask="Open your|notebook"></h2></div>
+ <div class="nbwrap" data-in><div class="notebook"><div id="app"></div></div></div></section>
+
+<footer class="ft"><div class="cta"><div><span class="eb lt">Get started</span><p class="big" data-mask="Ready to|play?"></p></div><button class="pill lt" data-play data-in style="--y:1.25rem;--d:150">Start a round <span data-arw></span></button></div>
+ <div class="fg"><div><span class="brand"><span data-mark></span>Margin</span><p class="bl">A study game that turns any Wikipedia topic into a 90-second read and a five-question quiz.</p></div>
+  <nav><h6>Explore</h6><ul><li><a href="#how" data-go>How it works</a></li><li><a href="#steps" data-go>Four steps</a></li><li><a href="#tour" data-go>Inside the notebook</a></li></ul></nav>
+  <nav><h6>Play</h6><ul><li><a href="#play" data-go>Log in</a></li><li><a href="#play" data-go>Sign up</a></li><li><a href="#why" data-go>Why it works</a></li></ul></nav>
+  <nav><h6>Notes</h6><ul><li><a href="https://www.wikipedia.org" target="_blank" rel="noopener">Content from Wikipedia</a></li><li>Questions can be flagged</li></ul></nav></div>
+ <div class="bt"><span>&copy; <span id="yr"></span> Margin. All rights reserved.</span><span>Wikipedia can be wrong. Flag anything that looks off.</span></div></footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script type="module">
+import Lenis from 'lenis';
+const SB_URL='https://nywouiqiskglhukcvdtg.supabase.co', SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55d291aXFpc2tnbGh1a2N2ZHRnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTkwNzIsImV4cCI6MjExMjQ5NTA3Mn0.YVSApoaCyLeUmwcwCBOPX7f3FN6ltTnBjX9aH5vHqz4';
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+history.scrollRestoration='manual';scrollTo(0,0);
+const MARK='<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M12.5 8h4.5M12.5 12h4.5M12.5 16h2.5"/><circle cx="7.5" cy="8" r=".8" fill="currentColor"/><circle cx="7.5" cy="12" r=".8" fill="currentColor"/><circle cx="7.5" cy="16" r=".8" fill="currentColor"/></svg>';
+const ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+$$('[data-mark]').forEach(e=>e.innerHTML=MARK);$$('[data-arw]').forEach(e=>e.innerHTML=ARW);$('#yr').textContent=new Date().getFullYear();
+// adaptive rem (scale up past 1920)
+const fit=()=>{const red=((1920-innerWidth)/1920)*100*.6666,sz=16-(16*red)/100;sz>16?document.documentElement.style.fontSize=sz+'px':document.documentElement.style.removeProperty('font-size')};fit();addEventListener('resize',fit);
+// smooth scroll
+const lenis=new Lenis({smoothWheel:true});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0);
+const lock=on=>{on?lenis.stop():lenis.start();document.documentElement.classList.toggle('locked',on)};
+const toPlay=()=>lenis.scrollTo('#play',{offset:-10});let pending='';
+
+/* ---------- sound: soft, paper-and-pencil, all synthesized ---------- */
+let ctx=null,muted=false;try{muted=localStorage.getItem('mg-mute')==='1'}catch{}
+const ac=()=>ctx||(ctx=new(window.AudioContext||window.webkitAudioContext)());
+const tone=(f,t0,d,type='sine',v=.08,f2)=>{const c=ac(),T=c.currentTime+t0,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,T);if(f2)o.frequency.exponentialRampToValueAtTime(f2,T+d);g.gain.setValueAtTime(.0001,T);g.gain.linearRampToValueAtTime(v,T+.006);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g).connect(c.destination);o.start(T);o.stop(T+d+.03)};
+const noise=(t0,d,f0,f1,v=.05)=>{const c=ac(),T=c.currentTime+t0,n=c.sampleRate*d|0,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='bandpass';f.Q.value=1.1;f.frequency.setValueAtTime(f0,T);f.frequency.exponentialRampToValueAtTime(f1,T+d);g.gain.setValueAtTime(v,T);g.gain.exponentialRampToValueAtTime(.0001,T+d);s.connect(f).connect(g).connect(c.destination);s.start(T)};
+const FX={click:()=>{tone(540,0,.07,'triangle',.07,270);noise(0,.03,2500,1800,.02)},hover:()=>tone(1000,0,.03,'sine',.02),tick:()=>tone(1300,0,.035,'square',.02),
+ pop:()=>tone(330,0,.14,'sine',.08,700),page:()=>noise(0,.38,500,3200,.05),bad:()=>tone(230,0,.24,'sawtooth',.045,150),
+ good:()=>{tone(660,0,.14,'triangle',.08);tone(880,.08,.2,'triangle',.08);tone(1320,.17,.32,'sine',.04)},
+ done:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.34,'triangle',.07))};
+const sfx=n=>{if(muted)return;try{const c=ac();c.state==='suspended'&&c.resume();FX[n]&&FX[n]()}catch{}};
+['pointerdown','keydown'].forEach(e=>addEventListener(e,()=>{try{ctx&&ctx.state==='suspended'&&ctx.resume()}catch{}},{passive:true}));
+document.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.dots')&&!e.target.closest('.opt,#mute'))sfx('click')});
+if(matchMedia('(hover:hover)').matches)document.addEventListener('pointerover',e=>{const t=e.target.closest('.rows a,.pv,.wc,.ib,.pill,.link,.ab');if(t&&!t.contains(e.relatedTarget))sfx('hover')});
+const mb=$('#mute'),paint=()=>{mb.setAttribute('aria-pressed',muted);mb.classList.toggle('off',muted)};
+mb.onclick=()=>{muted=!muted;try{localStorage.setItem('mg-mute',muted?'1':'0')}catch{}paint();sfx('pop')};paint();
+
+/* ---------- reveals ---------- */
+const mask=el=>{const L=el.dataset.mask.split('|');el.textContent='';let n=0;L.forEach((ln,li)=>{const row=L.length>1?el.appendChild(document.createElement('span')):el;if(L.length>1)row.style.display='block';ln.split(' ').forEach(w=>{const s=document.createElement('span'),i=document.createElement('i');s.className='w';i.textContent=w;i.style.setProperty('--i',L.length>1?li:n++);s.append(i);row.append(s,' ')})})};
+$$('[data-mask]').forEach(el=>{mask(el);const d=el.dataset;el.style.setProperty('--dur',d.dur||1);el.style.setProperty('--st',d.st||.12);el.style.setProperty('--dl',d.dl||0)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add(e.target.dataset.mask?'go':'in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+$$('[data-mask],[data-in]').forEach(el=>{if(!el.hasAttribute('data-gate')&&!el.hasAttribute('data-manual'))io.observe(el)});
+$$('[data-play]').forEach(b=>b.addEventListener('click',()=>{setTimeout(toPlay,10)}));
+
+/* ---------- loader ---------- */
+const ld=$('#loader');lock(true);
+const MIN=RM?200:1400,MAX=2600,EXIT=RM?0:850;let started=false;
+const go=()=>{$$('[data-gate]').forEach(el=>el.classList.add(el.dataset.mask?'go':'in'));lock(false);startAuto()};
+const begin=()=>{if(started)return;started=true;setTimeout(()=>{ld.style.transition=`transform ${EXIT}ms cubic-bezier(.65,0,.35,1)`;ld.style.transform='translateY(-105%)';go();sfx('page');setTimeout(()=>ld.remove(),EXIT+60)},MIN)};
+document.readyState==='complete'?begin():addEventListener('load',begin);setTimeout(begin,MAX);
+
+/* ---------- menu ---------- */
+const menu=$('#menu'),mo=o=>{menu.classList.toggle('open',o);lock(o);if(o)sfx('pop')};
+$('#burger').onclick=()=>mo(true);$$('[data-close]').forEach(b=>b.addEventListener('click',()=>mo(false)));
+$$('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();mo(false);setTimeout(()=>lenis.scrollTo(a.getAttribute('href')),60)}));
+addEventListener('keydown',e=>e.key==='Escape'&&mo(false));
+
+/* ---------- carousels ---------- */
+const dots=(el,n,cur,cb)=>{el.innerHTML='';for(let i=0;i<n;i++){const b=document.createElement('button');b.setAttribute('aria-label','Go to '+(i+1));if(i===cur)b.className='on';b.innerHTML='<i></i>';b.onclick=()=>cb(i);el.append(b)}};
+const SL=[['01','Volcanoes','#8fe3c8'],['02','Black holes','#ffe08a'],['03','Ancient Rome','#ff9ec7']],ssc=$('#sc');let si=0,auto;
+const rs=()=>{const[n,t,c]=SL[si];ssc.innerHTML=`<span class="tile" style="background:${c};color:#0f2f63">${n}</span><div><b>Popular topic</b><span class="t">${t}</span><br><a>Play this topic &rarr;</a></div>`;$('a',ssc).onclick=()=>{pending=t;toPlay();me&&home()};dots($('#hdots'),3,si,i=>{si=i;swap();startAuto()})};
+const swap=()=>{ssc.classList.add('out');setTimeout(()=>{rs();ssc.classList.remove('out')},400)};
+function startAuto(){clearInterval(auto);auto=setInterval(()=>{si=(si+1)%3;swap()},3800)}rs();
+const TS=[{w:['Read','Any','Topic','Fast'],n:'01',t:'Read',d:'Pick a topic and get a clean 90-second brief written from Wikipedia, with the source linked.'},
+ {w:['Quiz','Yourself','Right','Away'],n:'02',t:'Quiz',d:'Five questions written only from what you just read. Each right answer earns ten points.'},
+ {w:['Fix','Weak','Spots','Fast'],n:'03',t:'Improve',d:'Every answer is saved. Your progress page shows which subtopics slip and what to re-read.'}];
+let ti=0;const gws=$$('.gw'),ci=$('#ci');
+const cardIn=()=>{const s=TS[ti];ci.innerHTML=`<b class="num">${s.n}</b><div class="cp"><h4>${s.t}</h4><p>${s.d}</p></div>`};
+const fire=()=>gws.forEach((el,k)=>{el.classList.remove('go');el.dataset.mask=TS[ti].w[k];mask(el);el.style.setProperty('--dur',.7);el.style.setProperty('--st',0);el.style.setProperty('--dl',k*.06);void el.offsetWidth;requestAnimationFrame(()=>el.classList.add('go'))});
+const tshow=(i,quiet)=>{ti=(i+3)%3;ci.classList.add('out');setTimeout(()=>{cardIn();ci.classList.remove('out')},260);fire();dots($('#tdots'),3,ti,tshow);quiet||sfx('page')};
+cardIn();dots($('#tdots'),3,0,tshow);$('#tp').onclick=()=>tshow(ti-1);$('#tn').onclick=()=>tshow(ti+1);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){tshow(0,1);o.disconnect()}},{threshold:.2}).observe($('#gh'));
+
+/* ---------- parallax ---------- */
+const pl=$('.plate-in'),hero=$('.hero'),trust=$('.trust'),GP=[[-3,3],[3,-3],[-2,4],[4,-3]];
+const prog=el=>{const r=el.getBoundingClientRect(),vh=innerHeight;return Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height)))};
+if(!RM)(function loop(){pl.style.transform=`translateY(${Math.min(1,scrollY/hero.offsetHeight)*12}%)`;const p=prog(trust);gws.forEach((el,i)=>{const[a,b]=GP[i];el.style.transform=`translateX(${a+(b-a)*p}%)`});requestAnimationFrame(loop)})();
+
+/* ---------- the study game (Supabase) ---------- */
+// storage that never crashes (some previews block localStorage)
+const mem={},store={getItem:k=>{try{return localStorage.getItem(k)}catch{return mem[k]??null}},setItem:(k,v)=>{try{localStorage.setItem(k,v)}catch{mem[k]=v}},removeItem:k=>{try{localStorage.removeItem(k)}catch{delete mem[k]}}};
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{storage:store}}),app=document.getElementById('app');
+addEventListener('unhandledrejection',e=>{const x=document.querySelector('#app .err');if(x){x.className='err';x.textContent='Problem: '+(e.reason?.message||e.reason||'could not reach the server')}});
+const h=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a)k.startsWith('on')?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...c);return e};
+const nbk=app.parentElement;
+const show=(...n)=>{nbk.classList.remove('is-auth');app.replaceChildren(...n)};
+const say=(el,t,info)=>{el.className='err'+(info?' info':'');el.textContent=t}; // grey for progress messages, red for errors
+const email=u=>u+'@gmail.com'; // hidden ID Supabase needs under the hood. Nobody types it and nothing is ever sent to it (accounts are created pre-confirmed by /api/signup). Keep it the same as in api/signup.js
+const AV=[`<svg class="av" viewBox="0 0 64 64"><ellipse cx="22" cy="14" rx="7" ry="14" fill="#ffb3d1" stroke="#0f2f63" stroke-width="3"/><ellipse cx="42" cy="14" rx="7" ry="14" fill="#ffb3d1" stroke="#0f2f63" stroke-width="3"/><circle cx="32" cy="38" r="22" fill="#fff" stroke="#0f2f63" stroke-width="3"/><circle cx="24" cy="36" r="3" fill="#0f2f63"/><circle cx="40" cy="36" r="3" fill="#0f2f63"/><circle cx="19" cy="43" r="4" fill="#ff9ec7" opacity=".7"/><circle cx="45" cy="43" r="4" fill="#ff9ec7" opacity=".7"/><path d="M28 44q4 4 8 0" fill="none" stroke="#0f2f63" stroke-width="3" stroke-linecap="round"/></svg>`,
+`<svg class="av" viewBox="0 0 64 64"><circle cx="14" cy="16" r="9" fill="#e9b97c" stroke="#0f2f63" stroke-width="3"/><circle cx="50" cy="16" r="9" fill="#e9b97c" stroke="#0f2f63" stroke-width="3"/><circle cx="32" cy="36" r="23" fill="#f3cf9c" stroke="#0f2f63" stroke-width="3"/><circle cx="24" cy="32" r="3" fill="#0f2f63"/><circle cx="40" cy="32" r="3" fill="#0f2f63"/><ellipse cx="32" cy="43" rx="9" ry="7" fill="#fff" stroke="#0f2f63" stroke-width="2.5"/><circle cx="32" cy="41" r="3" fill="#0f2f63"/></svg>`];
+const svg=i=>{const d=h('span');d.innerHTML=AV[i];return d.firstChild};
+let me=null; // who is VIP / admin is decided by the database (profiles.status, profiles.is_admin), never by this file
+const canDraw=u=>u.status==='vip'||u.is_admin===true;
+const SHUF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>';
+
+function authView(note){
+  let mode='login',av='',busy=false;
+  const mk=h('span');mk.innerHTML=MARK;
+  const u=h('input',{id:'au',placeholder:'e.g. maya_reads',maxlength:16,autocomplete:'username',autocapitalize:'none',spellcheck:'false'}),
+  p=h('input',{id:'ap',type:'password',placeholder:'8+ characters',autocomplete:'current-password'}),
+  eye=h('button',{type:'button',class:'eye',onclick:()=>{const s=p.type==='password';p.type=s?'text':'password';eye.textContent=s?'Hide':'Show'}},'Show'),
+  err=h('div',{class:'err',role:'alert'}),title=h('h2'),sub=h('p',{class:'sub'}),hint=h('div',{class:'fh'}),btn=h('button',{type:'submit',class:'go'});
+  const tabs=['login','signup'].map(m=>h('button',{type:'button',onclick:()=>set(m)},m==='login'?'Log in':'Sign up'));
+  const opts=[['','Surprise me',null],['f','Bunny',0],['m','Bear',1]];
+  const pb=opts.map(([v,t,i])=>{const b=h('button',{type:'button',class:'pick',onclick:()=>{av=v;pb.forEach((x,k)=>x.classList.toggle('on',opts[k][0]===v))}});
+    if(i===null){const s=h('span',{class:'shuf'});s.innerHTML=SHUF;b.append(s)}else b.append(svg(i));b.append(t);return b});
+  pb[0].classList.add('on');
+  const avwrap=h('div',{},h('span',{class:'fl'},'Avatar'),h('div',{class:'picks'},...pb));
+  const set=m=>{mode=m;err.textContent='';tabs.forEach((b,i)=>b.classList.toggle('on',(i?'signup':'login')===m));
+    const s=m==='signup';title.textContent=s?'Create your account':'Welcome back';
+    sub.textContent=s?'Choose a username and a password. That’s all it takes, no email.':'Log in with your username and password.';
+    hint.textContent=s?'3–16 letters, numbers or underscores.':'';avwrap.hidden=!s;btn.textContent=s?'Create account':'Log in';
+    p.autocomplete=s?'new-password':'current-password'};
+  const val=()=>{const n=u.value.trim().toLowerCase();
+    if(!/^[a-z0-9_]{3,16}$/.test(n)){err.textContent='Username must be 3–16 letters, numbers or underscores.';return}
+    if(p.value.length<8){err.textContent='Password must be at least 8 characters.';return}return n};
+  const wait=b=>{busy=b;btn.disabled=b;tabs.forEach(t=>t.disabled=b);btn.textContent=b?'Please wait…':(mode==='signup'?'Create account':'Log in')};
+  const submit=async e=>{e.preventDefault();if(busy)return;err.textContent='';const n=val();if(!n)return;wait(true);
+    try{
+      if(mode==='signup'){ // the server creates the account already confirmed, so no email is ever sent
+        const r=await fetch('/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:n,password:p.value,avatar:av==='f'?0:av==='m'?1:Math.round(Math.random())})});
+        const j=await r.json().catch(()=>({}));if(!r.ok){err.textContent=j.error?j.error+(j.hint?' ('+j.hint+')':''):'The sign-up service did not answer (HTTP '+r.status+'). Is api/signup.js deployed?';return}
+      }
+      const{error}=await sb.auth.signInWithPassword({email:email(n),password:p.value});
+      if(error){const bad=error.code==='invalid_credentials'||error.message==='Invalid login credentials';
+        err.textContent=error.status===429?'Too many attempts. Wait a minute and try again.':bad&&mode==='login'?'Wrong username or password.'
+          :(mode==='signup'?'Account created, but logging in failed':'Could not log in')+' (Supabase said: '+(error.message||'unknown error')+')'+(mode==='signup'?'. Your account exists, so use Log in once this is fixed.':'');return}
+      sfx('pop');await boot();toPlay();
+    }catch{err.textContent='Could not reach the server. Check your connection and try again.'}
+    finally{wait(false)}};
+  const side=h('aside',{class:'auth-side'},
+    h('div',{},h('span',{class:'brand'},mk,'Margin')),
+    h('div',{},h('h2',{},'Own the',h('br'),'topic'),h('p',{},'Read it in 90 seconds, quiz yourself, and see where you slip.')),
+    h('div',{class:'auth-points'},...['Username and password only','Progress saved to your account','Climb the leaderboard'].map(t=>h('div',{},h('i'),t))));
+  const form=h('form',{class:'auth-form',novalidate:'',onsubmit:submit},title,sub,h('div',{class:'seg'},...tabs),
+    h('label',{class:'fl',for:'au'},'Username'),u,hint,
+    h('label',{class:'fl',for:'ap'},'Password'),h('div',{class:'pw'},p,eye),
+    avwrap,btn,err);
+  set('login');if(note)err.textContent=note;show(h('div',{class:'auth'},side,form));nbk.classList.add('is-auth');
+}
+const nav=()=>h('nav',{class:'appnav'},svg(me.avatar),h('b',{},me.username),
+  h('button',{class:'sun',onclick:home},'Play'),h('button',{class:'sun',onclick:dash},'Progress'),
+  h('button',{class:'sun',onclick:board},'Ranks'),...(canDraw(me)?[h('button',{class:'alt',onclick:draw},'Draw')]:[]),
+  ...(me.is_admin?[h('button',{class:'sun',onclick:()=>{location.href='/admin.html'}},'Admin')]:[]),
+  h('button',{class:'sun out',onclick:async()=>{await sb.auth.signOut();me=null;authView()}},'Log out'));
+
+function home(){
+  const t=h('input',{placeholder:'Topic, e.g. Photosynthesis',maxlength:80,value:pending}),err=h('div',{class:'err'});pending='';
+  const go=async()=>{say(err,'Fetching from Wikipedia and writing questions…',1);
+    const{data:{session}}=await sb.auth.getSession();
+    const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify({topic:t.value})});
+    const j=await r.json();if(!r.ok){say(err,j.error||'Error');return}readView(j)};
+  t.onkeydown=e=>e.key==='Enter'&&go();
+  show(nav(),h('h2',{},'What do you want to learn?'),t,h('button',{onclick:go},'Start!'),err);
+}
+function readView(d){
+  let s=90;const tm=h('div',{class:'timer'},'90');
+  const stop=()=>{clearInterval(iv);quiz(d)};
+  const iv=setInterval(()=>{tm.textContent=--s;if(s<=10)sfx('tick');if(s<=0)stop()},1000);
+  show(h('h2',{},''+d.title),tm,h('div',{class:'card'},d.passage),
+    h('small',{},'Source: ',h('a',{href:d.url,target:'_blank',rel:'noopener'},'Wikipedia')),h('br'),
+    h('button',{class:'alt',onclick:stop},"I'm ready!"));
+}
+function quiz(d){
+  let i=0,score=0;
+  const next=()=>{
+    if(i>=d.questions.length){sfx('done');return show(nav(),h('h2',{},`${score}/${d.questions.length} correct`),h('p',{},`+${score*10} points!`),
+      h('small',{},'Source: ',h('a',{href:d.url,target:'_blank',rel:'noopener'},'Wikipedia (can be wrong sometimes)')),h('br'),
+      h('button',{onclick:home},'Play again'),h('button',{class:'alt',onclick:dash},'See progress'))}
+    const q=d.questions[i],box=h('div');let done=false;
+    q.options.forEach((o,k)=>{const b=h('button',{class:'opt',onclick:async()=>{if(done)return;done=true;
+      const ok=k===q.answer;if(ok)score++;sfx(ok?'good':'bad');
+      b.classList.add(ok?'good':'bad');if(!ok)box.children[q.answer].classList.add('good');
+      await sb.from('answers').insert({topic:d.title,tag:String(q.tag||d.title).slice(0,40),question:q.q,chosen:k,correct:ok,points:ok?10:0});
+      box.append(h('button',{class:'alt',onclick:()=>{i++;next()}},i+1<d.questions.length?'Next ➜':'Finish'))}},o);box.append(b)});
+    show(nav(),h('small',{},`Question ${i+1}/${d.questions.length}`),h('h2',{},q.q),box,
+      h('button',{class:'sun',onclick:async e=>{await sb.from('flags').insert({topic:d.title,question:q.q});e.target.textContent='Flagged ✓'}},'Bad question'));
+  };next();
+}
+async function dash(){
+  const{data=[]}=await sb.from('answers').select('topic,tag,correct,points').order('created_at',{ascending:false}).limit(1000);
+  if(!data.length)return show(nav(),h('h2',{},'Progress'),h('p',{},'Play a round first!'));
+  const pts=data.reduce((a,x)=>a+x.points,0),acc=Math.round(100*data.filter(x=>x.correct).length/data.length),m={};
+  data.forEach(x=>{const k=x.tag;(m[k]??={n:0,c:0}).n++;m[k].c+=x.correct});
+  const rows=Object.entries(m).map(([k,v])=>({k,n:v.n,a:Math.round(100*v.c/v.n)})).sort((a,b)=>a.a-b.a);
+  const weak=rows.filter(r=>r.a<70&&r.n>=2).slice(0,3);
+  show(nav(),h('h2',{},''+pts+' points'),h('p',{},`Accuracy ${acc}% over ${data.length} answers`),
+    h('h2',{},'Skills'),...rows.slice(0,8).map(r=>h('div',{},`${r.k} — ${r.a}% (${r.n})`,(()=>{const b=h('div',{class:'bar'+(r.a<70?' weak':'')});b.append(h('i',{style:`width:${r.a}%`}));return b})())),
+    h('h2',{},'How to improve'),
+    h('div',{class:'card'},...(weak.length?[...weak.map(w=>h('div',{},`• "${w.k}" is at ${w.a}%. Re-read it slowly, then replay a topic about it.`)),h('div',{},'• Tip: after reading, say the main idea out loud before the quiz.')]
+      :['Nice! No weak spots yet. Try harder or new topics to keep growing.'])));
+}
+async function board(){
+  const{data=[]}=await sb.rpc('leaderboard');
+  const t=h('table');data.forEach((r,i)=>t.append(h('tr',{},h('td',{},String(i+1)),h('td',{},svg(r.avatar)),h('td',{},r.username),h('td',{},r.points+' pts'))));
+  show(nav(),h('h2',{},'Leaderboard'),t);
+}
+/* ---------- special Draw tab (tayma + hasaan only) ---------- */
+function draw(){
+  const W=600,H=440,cvs=h('canvas',{width:W,height:H,style:'width:100%;border:1px solid #e6e8ec;border-radius:24px;background:#fff;touch-action:none;cursor:crosshair'});
+  const c=cvs.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,W,H);c.lineCap=c.lineJoin='round';
+  const col=h('input',{type:'color',value:'#0f2f63',style:'width:48px;height:38px;padding:2px;margin:0 6px 0 0;vertical-align:middle'}),
+  sz=h('input',{type:'range',min:2,max:18,value:4,style:'width:110px;vertical-align:middle;padding:0;border:0'}),st=h('div',{class:'err'});
+  let down=false;
+  const pt=e=>{const r=cvs.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+  cvs.onpointerdown=e=>{down=true;cvs.setPointerCapture(e.pointerId);const[x,y]=pt(e);c.strokeStyle=col.value;c.lineWidth=sz.value;c.beginPath();c.moveTo(x,y);c.lineTo(x+.01,y);c.stroke();c.beginPath();c.moveTo(x,y)};
+  cvs.onpointermove=e=>{if(!down)return;const[x,y]=pt(e);c.lineTo(x,y);c.stroke();c.beginPath();c.moveTo(x,y)};
+  cvs.onpointerup=cvs.onpointercancel=()=>down=false;
+  const go=async()=>{say(st,'Looking at your drawing…',1);
+    const{data:{session}}=await sb.auth.getSession();
+    const b64=cvs.toDataURL('image/jpeg',.8).split(',')[1];
+    const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify({image:b64})});
+    const j=await r.json();if(!r.ok){say(st,j.error||'Error');return}
+    result(cvs,j)};
+  show(nav(),h('h2',{},'Draw something!'),cvs,h('div',{style:'margin-top:8px'},col,sz,
+    h('button',{class:'sun',onclick:()=>{c.fillStyle='#fff';c.fillRect(0,0,W,H)}},'Clear'),h('button',{class:'alt',onclick:go},'Explain it')),st);
+}
+function result(src,j){
+  const W=600,H=440,O=200,R=document.createElement('canvas');R.width=W+2*O;R.height=H;R.style.cssText='width:100%;border:1px solid #e6e8ec;border-radius:24px';
+  const c=R.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,R.width,H);c.drawImage(src,O,0);
+  c.strokeStyle='#cfe3f7';c.setLineDash([6,6]);c.strokeRect(O,0,W,H);c.setLineDash([]);
+  const pal=['#ff6fae','#2fb58a','#e6a800','#7a5cff','#ff7a45','#1f9bd1','#d6337a','#0f2f63'];
+  const wrap=(t,w)=>{let l='',o=[];for(const x of t.split(' ')){if(c.measureText(l+x).width>w&&l){o.push(l.trim());l=x+' '}else l+=x+' '}o.push(l.trim());return o};
+  const ps=[...j.parts].sort((a,b)=>a.x-b.x),half=Math.ceil(ps.length/2);
+  [ps.slice(0,half),ps.slice(half)].forEach((side,si)=>{
+    side.sort((a,b)=>a.y-b.y).forEach((q,i)=>{
+      const k=pal[(si*half+i)%pal.length],ty=(i+.5)*H/side.length,px=O+q.x*W,py=q.y*H,ex=si?W+O+5:O-5,tx=si?W+O+12:O-12;
+      c.strokeStyle=k;c.fillStyle=k;c.lineWidth=2;c.beginPath();c.moveTo(px,py);c.lineTo(ex,ty);c.lineTo(tx,ty);c.stroke();
+      c.beginPath();c.arc(px,py,5,0,7);c.fill();
+      const x0=si?W+O+16:8;c.textAlign='left';c.font='500 16px Onest,system-ui,sans-serif';c.fillText(q.label,x0,ty-6);
+      c.font='13px Onest,system-ui,sans-serif';c.fillStyle='#0f2f63';wrap(q.note,O-24).slice(0,3).forEach((l,n)=>c.fillText(l,x0,ty+10+n*15));
+    })});
+  sb.from('drawings').insert({subject:j.subject,analysis:j.parts,thumb:R.toDataURL('image/jpeg',.6)});
+  show(nav(),h('h2',{},''+j.subject),R,h('p',{},j.parts.length?'Saved to your account.':"I couldn't spot clear parts — try a bolder drawing!"),h('button',{onclick:draw},'Draw another'));
+}
+
+async function boot(){
+  const{data:{session}}=await sb.auth.getSession();if(!session)return authView();
+  let{data,error}=await sb.from('profiles').select('username,avatar,status,is_admin').single();
+  if(!data){const r2=await sb.from('profiles').select('username,avatar').single();data=r2.data;error=error||r2.error} // fallback if setup.sql has not been run yet
+  if(!data){await sb.auth.signOut();return authView('Logged in, but your profile could not be read'+(error?' (Supabase said: '+error.message+')':'')+'. See the grant lines in setup.sql.')}
+  me=data;home();
+}
+boot();
+
+</script></body></html>
