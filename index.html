@@ -393,12 +393,20 @@ const nav=()=>h('nav',{class:'appnav'},svg(me.avatar),h('b',{},me.username),
 
 function home(){
   const t=h('input',{placeholder:'Topic, e.g. Photosynthesis',maxlength:80,value:pending}),err=h('div',{class:'err'});pending='';
-  const go=async()=>{say(err,'Fetching from Wikipedia and writing questions…',1);
-    const{data:{session}}=await sb.auth.getSession();
-    const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify({topic:t.value})});
-    const j=await r.json();if(!r.ok){say(err,j.error||'Error');return}readView(j)};
-  t.onkeydown=e=>e.key==='Enter'&&go();
-  show(nav(),h('h2',{},'What do you want to learn?'),t,h('button',{onclick:go},'Start!'),err);
+  let busy=false;const startBtn=h('button',{onclick:()=>go()},'Start!');
+  const go=async()=>{if(busy)return;busy=true;startBtn.disabled=true;say(err,'Fetching from Wikipedia and writing questions…',1);
+    try{
+      const{data:{session}}=await sb.auth.getSession();
+      if(!session)return authView('Your session ended. Please log in again.');
+      const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify({topic:t.value})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok){say(err,j.error||'The server did not answer (HTTP '+r.status+'). Try again.');return}
+      readView(j);
+    }catch{say(err,'Could not reach the server. Check your connection and try again.')}
+    finally{busy=false;startBtn.disabled=false}};
+  // NOTE: a handler that returns false cancels the keystroke, so this must be a block, not "e.key==='Enter'&&go()"
+  t.onkeydown=e=>{if(e.key==='Enter')go()};
+  show(nav(),h('h2',{},'What do you want to learn?'),t,startBtn,err);
 }
 function readView(d){
   let s=90;const tm=h('div',{class:'timer'},'90');
@@ -418,14 +426,16 @@ function quiz(d){
     q.options.forEach((o,k)=>{const b=h('button',{class:'opt',onclick:async()=>{if(done)return;done=true;
       const ok=k===q.answer;if(ok)score++;sfx(ok?'good':'bad');
       b.classList.add(ok?'good':'bad');if(!ok)box.children[q.answer].classList.add('good');
-      await sb.from('answers').insert({topic:d.title,tag:String(q.tag||d.title).slice(0,40),question:q.q,chosen:k,correct:ok,points:ok?10:0});
+      const{error}=await sb.from('answers').insert({topic:d.title,tag:String(q.tag||d.title).slice(0,40),question:q.q,chosen:k,correct:ok,points:ok?10:0});
+      if(error)box.append(h('div',{class:'err'},'This answer was not saved (Supabase said: '+error.message+').'));
       box.append(h('button',{class:'alt',onclick:()=>{i++;next()}},i+1<d.questions.length?'Next ➜':'Finish'))}},o);box.append(b)});
     show(nav(),h('small',{},`Question ${i+1}/${d.questions.length}`),h('h2',{},q.q),box,
-      h('button',{class:'sun',onclick:async e=>{await sb.from('flags').insert({topic:d.title,question:q.q});e.target.textContent='Flagged ✓'}},'Bad question'));
+      h('button',{class:'sun',onclick:async e=>{const b=e.currentTarget;b.disabled=true;const{error}=await sb.from('flags').insert({topic:d.title,question:q.q});b.textContent=error?'Could not flag it':'Flagged ✓'}},'Bad question'));
   };next();
 }
 async function dash(){
-  const{data=[]}=await sb.from('answers').select('topic,tag,correct,points').order('created_at',{ascending:false}).limit(1000);
+  const{data,error}=await sb.from('answers').select('topic,tag,correct,points').order('created_at',{ascending:false}).limit(1000);
+  if(error)return show(nav(),h('h2',{},'Progress'),h('div',{class:'err'},'Could not load your progress (Supabase said: '+error.message+'). Run setup.sql in the Supabase SQL Editor, then try again.'));
   if(!data.length)return show(nav(),h('h2',{},'Progress'),h('p',{},'Play a round first!'));
   const pts=data.reduce((a,x)=>a+x.points,0),acc=Math.round(100*data.filter(x=>x.correct).length/data.length),m={};
   data.forEach(x=>{const k=x.tag;(m[k]??={n:0,c:0}).n++;m[k].c+=x.correct});
@@ -438,7 +448,9 @@ async function dash(){
       :['Nice! No weak spots yet. Try harder or new topics to keep growing.'])));
 }
 async function board(){
-  const{data=[]}=await sb.rpc('leaderboard');
+  const{data,error}=await sb.rpc('leaderboard');
+  if(error)return show(nav(),h('h2',{},'Leaderboard'),h('div',{class:'err'},'Could not load the leaderboard (Supabase said: '+error.message+'). Run setup.sql in the Supabase SQL Editor, then try again.'));
+  if(!data.length)return show(nav(),h('h2',{},'Leaderboard'),h('p',{},'No scores yet. Play a round first!'));
   const t=h('table');data.forEach((r,i)=>t.append(h('tr',{},h('td',{},String(i+1)),h('td',{},svg(r.avatar)),h('td',{},r.username),h('td',{},r.points+' pts'))));
   show(nav(),h('h2',{},'Leaderboard'),t);
 }
@@ -452,13 +464,17 @@ function draw(){
   const pt=e=>{const r=cvs.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
   cvs.onpointerdown=e=>{down=true;cvs.setPointerCapture(e.pointerId);const[x,y]=pt(e);c.strokeStyle=col.value;c.lineWidth=sz.value;c.beginPath();c.moveTo(x,y);c.lineTo(x+.01,y);c.stroke();c.beginPath();c.moveTo(x,y)};
   cvs.onpointermove=e=>{if(!down)return;const[x,y]=pt(e);c.lineTo(x,y);c.stroke();c.beginPath();c.moveTo(x,y)};
-  cvs.onpointerup=cvs.onpointercancel=()=>down=false;
+  cvs.onpointerup=cvs.onpointercancel=()=>{down=false};
   const go=async()=>{say(st,'Looking at your drawing…',1);
-    const{data:{session}}=await sb.auth.getSession();
-    const b64=cvs.toDataURL('image/jpeg',.8).split(',')[1];
-    const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify({image:b64})});
-    const j=await r.json();if(!r.ok){say(st,j.error||'Error');return}
-    result(cvs,j)};
+    try{
+      const{data:{session}}=await sb.auth.getSession();
+      if(!session)return authView('Your session ended. Please log in again.');
+      const b64=cvs.toDataURL('image/jpeg',.8).split(',')[1];
+      const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify({image:b64})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok){say(st,j.error||'The server did not answer (HTTP '+r.status+'). Try again.');return}
+      result(cvs,j);
+    }catch{say(st,'Could not reach the server. Check your connection and try again.')}};
   show(nav(),h('h2',{},'Draw something!'),cvs,h('div',{style:'margin-top:8px'},col,sz,
     h('button',{class:'sun',onclick:()=>{c.fillStyle='#fff';c.fillRect(0,0,W,H)}},'Clear'),h('button',{class:'alt',onclick:go},'Explain it')),st);
 }
@@ -477,8 +493,9 @@ function result(src,j){
       const x0=si?W+O+16:8;c.textAlign='left';c.font='500 16px Onest,system-ui,sans-serif';c.fillText(q.label,x0,ty-6);
       c.font='13px Onest,system-ui,sans-serif';c.fillStyle='#0f2f63';wrap(q.note,O-24).slice(0,3).forEach((l,n)=>c.fillText(l,x0,ty+10+n*15));
     })});
-  sb.from('drawings').insert({subject:j.subject,analysis:j.parts,thumb:R.toDataURL('image/jpeg',.6)});
-  show(nav(),h('h2',{},''+j.subject),R,h('p',{},j.parts.length?'Saved to your account.':"I couldn't spot clear parts — try a bolder drawing!"),h('button',{onclick:draw},'Draw another'));
+  const note=h('p',{},j.parts.length?'Saving…':"I couldn't spot clear parts — try a bolder drawing!");
+  sb.from('drawings').insert({subject:j.subject,analysis:j.parts,thumb:R.toDataURL('image/jpeg',.6)}).then(({error})=>{if(j.parts.length)note.textContent=error?'Could not save this drawing (Supabase said: '+error.message+').':'Saved to your account.'});
+  show(nav(),h('h2',{},''+j.subject),R,note,h('button',{onclick:draw},'Draw another'));
 }
 
 async function boot(){
