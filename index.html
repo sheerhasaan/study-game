@@ -280,7 +280,7 @@ const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{storage:store}}),app=documen
 addEventListener('unhandledrejection',e=>{const x=document.querySelector('#app .err');if(x)x.textContent='Problem: '+(e.reason?.message||e.reason||'could not reach the server')});
 const h=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a)k.startsWith('on')?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...c);return e};
 const show=(...n)=>app.replaceChildren(...n);
-const email=u=>u+'@studygame-users.com';
+const email=u=>u+'@gmail.com';
 const AV=[`<svg class="av" viewBox="0 0 64 64"><ellipse cx="22" cy="14" rx="7" ry="14" fill="#ffb3d1" stroke="#4a3f6b" stroke-width="3"/><ellipse cx="42" cy="14" rx="7" ry="14" fill="#ffb3d1" stroke="#4a3f6b" stroke-width="3"/><circle cx="32" cy="38" r="22" fill="#fff" stroke="#4a3f6b" stroke-width="3"/><circle cx="24" cy="36" r="3" fill="#4a3f6b"/><circle cx="40" cy="36" r="3" fill="#4a3f6b"/><circle cx="19" cy="43" r="4" fill="#ff9ec7" opacity=".7"/><circle cx="45" cy="43" r="4" fill="#ff9ec7" opacity=".7"/><path d="M28 44q4 4 8 0" fill="none" stroke="#4a3f6b" stroke-width="3" stroke-linecap="round"/></svg>`,
 `<svg class="av" viewBox="0 0 64 64"><circle cx="14" cy="16" r="9" fill="#e9b97c" stroke="#4a3f6b" stroke-width="3"/><circle cx="50" cy="16" r="9" fill="#e9b97c" stroke="#4a3f6b" stroke-width="3"/><circle cx="32" cy="36" r="23" fill="#f3cf9c" stroke="#4a3f6b" stroke-width="3"/><circle cx="24" cy="32" r="3" fill="#4a3f6b"/><circle cx="40" cy="32" r="3" fill="#4a3f6b"/><ellipse cx="32" cy="43" rx="9" ry="7" fill="#fff" stroke="#4a3f6b" stroke-width="2.5"/><circle cx="32" cy="41" r="3" fill="#4a3f6b"/></svg>`];
 const svg=i=>{const d=h('span');d.innerHTML=AV[i];return d.firstChild};
