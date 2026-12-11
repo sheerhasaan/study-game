@@ -19,10 +19,16 @@ export default async function handler(req, res) {
     if (password.length < 8 || password.length > 72) return res.status(400).json({ error: 'Password must be 8–72 characters.' });
     if (RESERVED.includes(username)) return res.status(409).json({ error: 'That username is taken.' });
 
-    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    const r = await fetch(`${process.env.SUPABASE_URL}/auth/v1/admin/users`, {
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY, base = process.env.SUPABASE_URL;
+    if (!key || !base) {
+      console.error('signup: missing env var', { SUPABASE_URL: !!base, SUPABASE_SERVICE_ROLE_KEY: !!key });
+      return res.status(500).json({ error: 'Sign-up is not set up on the server yet.', hint: !key ? 'SUPABASE_SERVICE_ROLE_KEY is missing in Vercel. Add it, then redeploy.' : 'SUPABASE_URL is missing in Vercel.' });
+    }
+    // new-style secret keys (sb_secret_...) go in the apikey header only; legacy JWT keys also go in Authorization
+    const auth = key.startsWith('sb_') ? { apikey: key } : { apikey: key, Authorization: `Bearer ${key}` };
+    const r = await fetch(`${base}/auth/v1/admin/users`, {
       method: 'POST',
-      headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      headers: { ...auth, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         email: `${username}@gmail.com`, // hidden ID Supabase needs; must match email() in index.html. Never emailed (email_confirm is true)
         password,
@@ -31,14 +37,15 @@ export default async function handler(req, res) {
       })
     });
     if (!r.ok) {
-      const detail = JSON.stringify(await r.json().catch(() => ({})));
-      if (/already|registered|exists|database|duplicate/i.test(detail)) return res.status(409).json({ error: 'That username is taken.' });
-      console.error('signup failed', r.status, detail);
-      return res.status(500).json({ error: 'Could not create the account. Try again.' });
+      const j = await r.json().catch(() => ({}));
+      const msg = String(j.msg || j.message || j.error_description || j.error || '').slice(0, 160);
+      if (j.error_code === 'email_exists' || /already (been )?registered|already exists/i.test(msg)) return res.status(409).json({ error: 'That username is taken.' });
+      console.error('signup failed', r.status, JSON.stringify(j));
+      return res.status(500).json({ error: 'Could not create the account.', hint: `Supabase said (${r.status}): ${msg || 'no message'}` });
     }
     res.json({ ok: true });
   } catch (e) {
     console.error('signup error', e);
-    res.status(500).json({ error: 'Could not create the account. Try again.' });
+    res.status(500).json({ error: 'Could not create the account.', hint: String(e?.message || e).slice(0, 160) });
   }
 }
