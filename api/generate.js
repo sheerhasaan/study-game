@@ -1,6 +1,6 @@
 // Env vars (Vercel): GEMINI_API_KEY, SUPABASE_URL, SUPABASE_ANON_KEY
 const hits = new Map(); // simple per-user limit: 15 requests / hour (per server instance)
-const MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash']; // second one is a fallback if the first is busy or unavailable
+const MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest']; // each has its own quota, so if one is busy or out of free requests the next one is tried
 
 // Ask Gemini for JSON. Throws an Error with .status and .fatal (true = a wrong/blocked key, no point retrying).
 async function askGemini(prompt, model) {
@@ -67,7 +67,7 @@ Return JSON only: {"passage":...,"questions":[...]}. Do not add facts that are n
 
 TEXT:
 """${page.extract}"""`;
-    let out, lastErr;
+    let out; const errors = [];
     for (const model of MODELS) {
       try {
         const o = await askGemini(prompt, model);
@@ -77,9 +77,9 @@ TEXT:
         if (!o.passage || questions.length < 3) throw Object.assign(new Error(`${model}: reply had too few usable questions`), { status: 502 });
         out = { passage: o.passage, questions };
         break;
-      } catch (e) { lastErr = e; console.error('generate: gemini failed', e.message); if (e.fatal) break; }
+      } catch (e) { errors.push(e.message); console.error('generate: gemini failed', e.message); if (e.fatal) break; }
     }
-    if (!out) return res.status(502).json({ error: 'The question writer did not answer. Try again in a moment.', hint: String(lastErr?.message || 'unknown').slice(0, 160) });
+    if (!out) return res.status(502).json({ error: 'The question writer did not answer. Try again in a moment.', hint: (errors.join(' | ') || 'unknown').slice(0, 320) });
 
     res.json({ title: page.title, url: page.fullurl, passage: out.passage, questions: out.questions });
   } catch (e) {
