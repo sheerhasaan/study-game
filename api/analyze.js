@@ -38,13 +38,17 @@ x,y = where that part is in the image, as fractions (0,0 = top-left, 1,1 = botto
         generationConfig: { responseMimeType: 'application/json', temperature: 0.2 }
       })
     });
-    const out = JSON.parse((await g.json()).candidates[0].content.parts[0].text);
+    const gj = await g.json().catch(() => ({}));
+    if (!g.ok) return res.status(502).json({ error: 'The drawing reader did not answer. Try again in a moment.', hint: String(gj?.error?.message || 'HTTP ' + g.status).slice(0, 160) });
+    const raw = (gj?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
+    const out = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
     const parts = (out.parts || []).slice(0, 8).map(q => ({
       label: String(q.label || '').slice(0, 30), note: String(q.note || '').slice(0, 90),
       x: Math.min(1, Math.max(0, +q.x || 0)), y: Math.min(1, Math.max(0, +q.y || 0))
     })).filter(q => q.label);
     res.json({ subject: String(out.subject || 'Drawing').slice(0, 60), parts });
   } catch (e) {
-    res.status(500).json({ error: 'Could not analyze that, try again' });
+    console.error('analyze error', e);
+    res.status(500).json({ error: 'Could not analyze that, try again', hint: String(e?.message || e).slice(0, 120) });
   }
 }
