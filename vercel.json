@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "api/generate.js": { "maxDuration": 30 },
+    "api/analyze.js":  { "maxDuration": 30 }
+  }
+}
